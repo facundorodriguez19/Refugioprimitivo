@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-06-28T17:47:12.061Z",
+  "openDuels": [
+    {
+      "id": "community-steam-1934",
+      "ownerId": "steam-1934",
+      "ownerName": "Steam 1934",
+      "dinoId": "triceratops",
+      "dinoName": "Triceratops",
+      "skin": {
+        "body": "#7a5d38",
+        "belly": "#d2b77a",
+        "accent": "#3f2d1e",
+        "pattern": "spots",
+        "accessory": "none"
+      },
+      "stake": 180,
+      "createdAt": 1782650440248
+    }
+  ],
+  "history": [
+    {
+      "id": "community-steam-4410",
+      "ownerId": "steam-4410",
+      "ownerName": "Steam 4410",
+      "dinoId": "pachy",
+      "dinoName": "Pachy",
+      "skin": {
+        "body": "#6a6c7d",
+        "belly": "#c7c1a5",
+        "accent": "#f0d06b",
+        "pattern": "spots",
+        "accessory": "none"
+      },
+      "stake": 120,
+      "createdAt": 1782650800248,
+      "acceptorId": "local",
+      "acceptorName": "Tu jugador",
+      "acceptorDinoId": "trex",
+      "acceptedAt": 1782668832058
+    },
+    {
+      "id": "community-steam-8721",
+      "ownerId": "steam-8721",
+      "ownerName": "Steam 8721",
+      "dinoId": "carno",
+      "dinoName": "Carno",
+      "skin": {
+        "body": "#7f3930",
+        "belly": "#c99a67",
+        "accent": "#f0d06b",
+        "pattern": "stripes",
+        "accessory": "none"
+      },
+      "stake": 80,
+      "createdAt": 1782651100248,
+      "acceptorId": "local",
+      "acceptorName": "Tu jugador",
+      "acceptorDinoId": "trex",
+      "acceptedAt": 1782660077720
+    }
+  ]
+}

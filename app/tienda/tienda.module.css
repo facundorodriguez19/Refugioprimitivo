@@ -1,0 +1,796 @@
+.store {
+  display: grid;
+  gap: 12px;
+}
+
+.header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+}
+
+.header p {
+  max-width: 720px;
+  margin-top: 4px;
+  color: var(--text-secondary);
+}
+
+.balance {
+  min-width: 170px;
+  display: grid;
+  grid-template-columns: 38px auto;
+  align-items: center;
+  gap: 0 10px;
+  border: 1px solid rgba(216, 183, 109, 0.32);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.46);
+  padding: 9px 12px;
+}
+
+.balance img {
+  grid-row: span 2;
+  width: 38px;
+  height: 38px;
+}
+
+.balance span {
+  color: #fff3d4;
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.balance small {
+  color: var(--neon-gold);
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.tabs,
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tabs button,
+.filterBar button,
+.cardFooter button,
+.coinCard button,
+.notice button {
+  min-height: 38px;
+  border: 1px solid rgba(216, 183, 109, 0.24);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.38);
+  color: rgba(232, 255, 249, 0.78);
+  padding: 0 14px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 900;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.tabs .activeTab,
+.filterBar .filterActive,
+.cardFooter button:hover,
+.coinCard button:hover {
+  border-color: rgba(0, 240, 200, 0.68);
+  background: rgba(0, 240, 200, 0.12);
+  color: #00f0c8;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border: 1px solid rgba(0, 240, 200, 0.45);
+  border-radius: 8px;
+  background: rgba(0, 240, 200, 0.08);
+  color: #e8fff9;
+  padding: 12px 14px;
+  font-weight: 800;
+}
+
+.noticeError {
+  border-color: rgba(255, 51, 68, 0.5);
+  background: rgba(255, 51, 68, 0.1);
+}
+
+.notice button {
+  min-height: 30px;
+  width: 34px;
+  padding: 0;
+}
+
+.section {
+  display: grid;
+  gap: 16px;
+}
+
+.rouletteOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 420;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.rouletteBackdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.76);
+  cursor: pointer;
+}
+
+.prizeRoulette {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  width: min(420px, calc(100vw - 28px));
+  max-height: calc(100vh - 36px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+  border: 1px solid rgba(216, 183, 109, 0.24);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(0, 240, 200, 0.08), transparent 18rem),
+    rgba(3, 8, 8, 0.86);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
+  padding: 12px;
+}
+
+.rouletteHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rouletteHeader span {
+  display: block;
+  color: #00f0c8;
+  font-size: 0.7rem;
+  font-weight: 950;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rouletteHeader h3 {
+  margin: 4px 0 0;
+  color: #fff3d4;
+  font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.rouletteHeader button,
+.rouletteWin button {
+  min-height: 38px;
+  border: 1px solid rgba(216, 183, 109, 0.42);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #e0b75f, #9f7334);
+  color: #120e07;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 950;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.rouletteHeader button:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.7);
+  opacity: 0.58;
+}
+
+.rouletteWindow {
+  --roulette-window-height: clamp(430px, calc(100vh - 150px), 620px);
+  position: relative;
+  overflow: hidden;
+  height: var(--roulette-window-height);
+  min-height: 360px;
+  border: 1px solid rgba(0, 240, 200, 0.16);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.74), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.74)),
+    rgba(0, 0, 0, 0.42);
+}
+
+.rouletteMarker {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  z-index: 4;
+  height: 104px;
+  border-block: 1px solid rgba(216, 183, 109, 0.56);
+  background: rgba(216, 183, 109, 0.05);
+  box-shadow: 0 0 34px rgba(216, 183, 109, 0.14);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.rouletteMarker::before,
+.rouletteMarker::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: translateY(-50%);
+}
+
+.rouletteMarker::before {
+  left: 0;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 16px solid #d8b76d;
+}
+
+.rouletteMarker::after {
+  right: 0;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-right: 16px solid #d8b76d;
+}
+
+.rouletteTrack {
+  display: grid;
+  gap: 10px;
+  padding: calc((var(--roulette-window-height) - 106px) / 2) 18px;
+  transition: transform 7s cubic-bezier(0.08, 0.74, 0.12, 1);
+  will-change: transform;
+}
+
+.rouletteTrackSpinning .roulettePrize {
+  filter: saturate(1.16);
+}
+
+.roulettePrize {
+  height: 106px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(216, 183, 109, 0.18);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(0, 240, 200, 0.12), transparent 62%),
+    rgba(4, 8, 8, 0.9);
+  padding: 9px;
+}
+
+.roulettePrize img {
+  grid-row: 1 / span 2;
+  width: 88px;
+  height: 82px;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 10px rgba(0, 0, 0, 0.62));
+}
+
+.roulettePrize strong {
+  grid-column: 2;
+  align-self: end;
+  overflow: hidden;
+  color: #fff3d4;
+  font-size: 0.86rem;
+  font-weight: 950;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.roulettePrize span {
+  grid-column: 2;
+  align-self: start;
+  overflow: hidden;
+  color: rgba(216, 183, 109, 0.82);
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rouletteWin {
+  position: absolute;
+  inset: 12px;
+  z-index: 8;
+  overflow: hidden;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 7px;
+  border: 1px solid rgba(216, 183, 109, 0.5);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(0, 240, 200, 0.18), transparent 12rem),
+    rgba(3, 6, 6, 0.96);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+  padding: 16px;
+  text-align: center;
+}
+
+.rouletteWin img {
+  width: min(230px, 76%);
+  height: 150px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 12px rgba(0, 0, 0, 0.65));
+}
+
+.rouletteWin span {
+  color: #00f0c8;
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.rouletteWin strong {
+  color: #fff3d4;
+  font-size: clamp(1.1rem, 2.2vw, 1.65rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.rouletteWin p {
+  max-width: 420px;
+  margin: 0;
+  color: rgba(232, 255, 249, 0.76);
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  left: var(--left);
+  top: -16px;
+  width: 7px;
+  height: 13px;
+  border-radius: 2px;
+  background: hsl(calc(var(--piece) * 34), 88%, 62%);
+  animation: store-confetti 1.45s ease-out calc(var(--piece) * 42ms) infinite;
+}
+
+@keyframes store-confetti {
+  to {
+    transform: translate3d(calc((var(--piece) - 8) * 7px), 220px, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.sectionHeader h3 {
+  margin: 0;
+  color: #fff3d4;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  text-transform: uppercase;
+}
+
+.sectionHeader small {
+  color: rgba(216, 183, 109, 0.82);
+  font-size: 0.78rem;
+  font-weight: 950;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.productGrid,
+.dinoGrid,
+.skinGrid,
+.coinGrid {
+  display: grid;
+  gap: 16px;
+}
+
+.productGrid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dinoGrid {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.skinGrid {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.coinGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.productCard,
+.dinoCard,
+.skinCard,
+.coinCard {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  border: 1px solid rgba(216, 183, 109, 0.24);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(216, 183, 109, 0.07), rgba(0, 0, 0, 0.04)),
+    rgba(3, 8, 8, 0.86);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
+}
+
+.productCard {
+  grid-column: span 2;
+  grid-template-rows: 142px minmax(0, 1fr) auto;
+  min-height: 0;
+}
+
+.productCard:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.productCard:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
+.productArt {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: end start;
+  padding: 10px;
+  background:
+    radial-gradient(circle at 50% 70%, rgba(216, 183, 109, 0.16), transparent 62%),
+    #030808;
+}
+
+.productArt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.68)),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.42), transparent 58%);
+  pointer-events: none;
+}
+
+.productArt img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.95) contrast(1.08);
+}
+
+.productArtModel {
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 70%, rgba(216, 183, 109, 0.18), transparent 68%),
+    rgba(3, 8, 8, 0.95);
+}
+
+.productArtModel::after {
+  background:
+    linear-gradient(180deg, transparent 42%, rgba(0, 0, 0, 0.6)),
+    radial-gradient(circle at 50% 74%, rgba(0, 240, 200, 0.12), transparent 62%);
+}
+
+.productArtModel img {
+  inset: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  object-fit: contain;
+  filter: saturate(1.18) contrast(1.05) drop-shadow(0 24px 18px rgba(0, 0, 0, 0.72));
+}
+
+.productArt span {
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(216, 183, 109, 0.58);
+  border-radius: 8px;
+  background: rgba(8, 6, 2, 0.78);
+  color: #f7d784;
+  padding: 6px 8px;
+  font-size: 0.64rem;
+  font-weight: 950;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.productBody {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  padding: 12px;
+}
+
+.productBody h3 {
+  margin: 0;
+  color: #fff3d4;
+  font-size: clamp(0.98rem, 1.25vw, 1.16rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.productBody p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin: 0;
+  color: rgba(232, 255, 249, 0.76);
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.productBody small {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: rgba(216, 183, 109, 0.78);
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+.dinoCard {
+  grid-template-rows: 176px 1fr auto;
+}
+
+.primeBadge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  border: 1px solid rgba(216, 183, 109, 0.72);
+  border-radius: 5px;
+  background: rgba(8, 6, 2, 0.86);
+  color: #f7d784;
+  padding: 5px 8px;
+  font-size: 0.68rem;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+}
+
+.dinoArt {
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.7)),
+    url("/oraculo/rp-jungle-outpost.webp") center / cover no-repeat;
+}
+
+.dinoArt img {
+  width: min(92%, 240px);
+  height: 158px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 12px rgba(0, 0, 0, 0.64));
+}
+
+.cardBody {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 15px;
+}
+
+.cardBody span {
+  color: #00f0c8;
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cardBody h3 {
+  margin: 0;
+  color: #fff3d4;
+  font-size: 1.18rem;
+}
+
+.cardBody p {
+  color: rgba(232, 255, 249, 0.72);
+  font-size: 0.9rem;
+  line-height: 1.42;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid rgba(216, 183, 109, 0.14);
+  padding: 10px 12px;
+}
+
+.cardFooter strong {
+  color: #d8b76d;
+  font-family: var(--font-title);
+  font-size: 0.92rem;
+}
+
+.skinCard {
+  grid-template-rows: 220px 1fr auto;
+}
+
+.skinPreview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.76)),
+    url("/oraculo/rp-island-water.webp") center / cover no-repeat;
+}
+
+.skinWash {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  mix-blend-mode: color;
+}
+
+.skinPreview img {
+  position: relative;
+  width: min(90%, 285px);
+  height: 196px;
+  object-fit: contain;
+  filter: saturate(1.35) contrast(1.04) drop-shadow(0 22px 14px rgba(0, 0, 0, 0.68));
+}
+
+.swatches {
+  display: flex;
+  gap: 7px;
+}
+
+.swatches i {
+  width: 26px;
+  height: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+}
+
+.coinCard {
+  min-height: 330px;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 26px;
+  text-align: center;
+}
+
+.coinCard span {
+  color: #00f0c8;
+  font-size: 0.78rem;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.coinCard img {
+  width: 86px;
+  height: 86px;
+  filter: drop-shadow(0 0 18px rgba(216, 183, 109, 0.32));
+}
+
+.coinCard h3 {
+  margin: 0;
+  color: #fff3d4;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.coinCard p {
+  min-height: 42px;
+  color: rgba(232, 255, 249, 0.74);
+  line-height: 1.35;
+}
+
+.coinCard strong {
+  color: #d8b76d;
+  font-family: var(--font-title);
+  font-size: 1.55rem;
+}
+
+.coinCard button {
+  width: 100%;
+  border-color: rgba(216, 183, 109, 0.42);
+}
+
+.cyan {
+  border-color: rgba(0, 240, 200, 0.42);
+  background:
+    linear-gradient(140deg, rgba(0, 240, 200, 0.12), rgba(0, 0, 0, 0.06)),
+    rgba(3, 8, 8, 0.9);
+}
+
+.gold {
+  border-color: rgba(216, 183, 109, 0.5);
+  background:
+    linear-gradient(140deg, rgba(216, 183, 109, 0.16), rgba(0, 0, 0, 0.06)),
+    rgba(3, 8, 8, 0.9);
+}
+
+.red {
+  border-color: rgba(255, 51, 68, 0.38);
+  background:
+    linear-gradient(140deg, rgba(255, 51, 68, 0.12), rgba(216, 183, 109, 0.08)),
+    rgba(3, 8, 8, 0.9);
+}
+
+@media (max-width: 980px) {
+  .header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .rouletteHeader {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .rouletteHeader button {
+    width: 100%;
+  }
+
+  .balance {
+    width: 100%;
+  }
+
+  .productGrid,
+  .coinGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .productCard,
+  .productCard:nth-child(4),
+  .productCard:nth-child(5) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .productGrid,
+  .dinoGrid,
+  .skinGrid,
+  .coinGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .productCard,
+  .productCard:nth-child(4),
+  .productCard:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .productCard {
+    min-height: auto;
+  }
+
+  .cardFooter {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

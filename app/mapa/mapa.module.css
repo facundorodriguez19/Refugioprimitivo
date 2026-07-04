@@ -1,0 +1,1541 @@
+.shell {
+  min-height: calc(100vh - 118px);
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  padding: 0;
+  background: transparent;
+  color: #e8fff9;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.sidebar {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  width: 100%;
+  max-height: calc(100vh - 118px);
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.panel {
+  display: grid;
+  gap: 8px;
+  border: 1px solid rgba(0, 240, 200, 0.18);
+  border-radius: 8px;
+  background: rgba(2, 10, 10, 0.78);
+  padding: 14px;
+  color: #ffd27a;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+}
+
+.panel strong {
+  color: #00f0c8;
+  font-size: 13px;
+}
+
+.panel em {
+  color: rgba(232, 255, 249, 0.72);
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+}
+
+.mapCard {
+  position: relative;
+  width: min(100%, calc(100vh - 118px));
+  min-width: min(100%, 760px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid rgba(0, 240, 200, 0.22);
+  border-radius: 10px;
+  background: #000;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.5);
+}
+
+.mapCard::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent 18%, transparent 78%, rgba(0, 0, 0, 0.38)),
+    radial-gradient(circle at 50% 48%, transparent 40%, rgba(0, 0, 0, 0.24) 100%);
+}
+
+.mapHud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 64px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.mapHud div:first-child {
+  display: grid;
+  gap: 2px;
+}
+
+.mapHud span {
+  color: rgba(232, 255, 249, 0.68);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mapHud strong {
+  color: #e8fff9;
+  font-size: clamp(1.25rem, 2.2vw, 2rem);
+  letter-spacing: 0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+}
+
+.mapPills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.mapPills span {
+  min-height: 26px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(0, 240, 200, 0.28);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.44);
+  color: #00f0c8;
+  padding: 0 10px;
+  backdrop-filter: blur(10px);
+}
+
+.mapStage,
+.mapLayer {
+  position: absolute;
+  inset: 0;
+  transform-origin: center;
+  transition: transform 180ms ease;
+}
+
+.mapStage {
+  touch-action: none;
+  user-select: none;
+}
+
+.zoomed {
+  cursor: grab;
+}
+
+.dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.editingMap {
+  cursor: crosshair;
+}
+
+.dragging .mapLayer {
+  transition: none;
+}
+
+.mapImage {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 13;
+  display: grid;
+  gap: 6px;
+}
+
+.controls button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(0, 240, 200, 0.32);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #00f0c8;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.72);
+}
+
+.controls button:hover {
+  border-color: #ffd27a;
+  color: #ffd27a;
+  background: rgba(215, 151, 56, 0.14);
+}
+
+.mapLegend {
+  position: absolute;
+  left: 14px;
+  top: 86px;
+  z-index: 13;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-width: min(480px, calc(100% - 96px));
+  pointer-events: auto;
+}
+
+.mapLegend span,
+.mapLegend a,
+.friendMapLink {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(216, 183, 109, 0.25);
+  border-radius: 7px;
+  background: rgba(0, 0, 0, 0.56);
+  color: rgba(246, 238, 212, 0.86);
+  padding: 0 9px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  text-decoration: none;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+}
+
+.mapLegend a,
+.friendMapLink {
+  border-color: rgba(0, 240, 200, 0.36);
+  color: #00f0c8;
+}
+
+.selfDot,
+.friendDot {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border-radius: 999px;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.selfDot {
+  color: #ff5b4f;
+  background: #ff5b4f;
+}
+
+.friendDot {
+  color: #00f0c8;
+  background: #00f0c8;
+}
+
+.dinoMarker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition: left 1.15s linear, top 1.15s linear;
+  pointer-events: auto;
+  cursor: help;
+  z-index: 9;
+}
+
+.dinoMarker {
+  width: clamp(24px, 2vw, 38px);
+  height: clamp(18px, 1.55vw, 30px);
+  display: grid;
+  place-items: center;
+}
+
+.dinoMarker::before {
+  position: absolute;
+  inset: 20% 8%;
+  content: "";
+  border-radius: 999px;
+  filter: blur(7px);
+  opacity: 0.9;
+}
+
+.self::before {
+  background: rgba(255, 45, 36, 0.75);
+}
+
+.friend::before {
+  background: rgba(0, 240, 200, 0.72);
+}
+
+.dinoMarker img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: dino-walk 0.72s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 5px #ffd27a) drop-shadow(0 0 10px rgba(0, 0, 0, 0.8));
+}
+
+.friend img {
+  filter: drop-shadow(0 0 5px #00f0c8) drop-shadow(0 0 10px rgba(0, 0, 0, 0.85));
+}
+
+.dinoMarker::after {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  min-width: max-content;
+  max-width: 220px;
+  padding: 5px 8px;
+  border: 1px solid rgba(215, 151, 56, 0.78);
+  border-radius: 4px;
+  background: rgba(0, 7, 6, 0.94);
+  color: #ffd27a;
+  content: attr(data-label);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+  opacity: 0;
+  pointer-events: none;
+  text-transform: uppercase;
+  transform: translate(-50%, 4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.dinoMarker:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.dataList,
+.friendList {
+  display: grid;
+  gap: 4px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(0, 240, 200, 0.22);
+}
+
+.profileCard,
+.profileFallback {
+  display: grid;
+  place-items: center;
+  min-height: 92px;
+  border: 1px solid rgba(215, 151, 56, 0.42);
+  background: rgba(0, 0, 0, 0.32);
+  overflow: hidden;
+}
+
+.profileCard img {
+  width: 100%;
+  max-height: 104px;
+  object-fit: contain;
+}
+
+.profileFallback {
+  color: #00f0c8;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.friendForm {
+  display: grid;
+  gap: 6px;
+}
+
+.friendScroller {
+  display: grid;
+  gap: 4px;
+  min-height: 0;
+}
+
+.friendScroller > button {
+  min-height: 18px;
+  border: 1px solid rgba(215, 151, 56, 0.58);
+  border-radius: 3px;
+  background: rgba(215, 151, 56, 0.08);
+  color: #ffd27a;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.friendScroller > button:hover {
+  color: #fff;
+  background: rgba(215, 151, 56, 0.18);
+}
+
+.friendForm input {
+  width: 100%;
+  min-height: 30px;
+  border: 1px solid rgba(0, 240, 200, 0.35);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.38);
+  color: #e8fff9;
+  padding: 6px 8px;
+  font: inherit;
+  letter-spacing: 0;
+}
+
+.friendForm button,
+.steamButton {
+  min-height: 28px;
+  border: 1px solid rgba(0, 240, 200, 0.65);
+  border-radius: 3px;
+  background: rgba(0, 240, 200, 0.08);
+  color: #00f0c8;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.friendList {
+  max-height: 156px;
+  overflow: hidden;
+  scroll-behavior: smooth;
+}
+
+.friendRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  border: 1px solid rgba(0, 240, 200, 0.32);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.24);
+  padding: 4px;
+}
+
+.friendRow span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: #ffd27a;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.friendRow b,
+.friendRow small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.friendRow b {
+  color: #ffd27a;
+  font-size: 10px;
+}
+
+.friendRow small {
+  color: rgba(232, 255, 249, 0.72);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.friendRow button {
+  display: grid;
+  place-items: center;
+  min-height: 22px;
+  width: 30px;
+  padding: 0;
+  border: 1px solid rgba(255, 45, 36, 0.72);
+  border-radius: 3px;
+  color: #ff766f;
+  background: rgba(255, 45, 36, 0.1);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.friendRow button:hover {
+  color: #fff;
+  background: rgba(255, 45, 36, 0.28);
+}
+
+.steamButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  margin-top: 4px;
+  text-decoration: none;
+}
+
+@keyframes dino-walk {
+  from {
+    transform: translateY(-1px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(1px) rotate(2deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    grid-template-columns: 1fr;
+    align-items: start;
+    padding: 10px;
+    overflow-x: auto;
+  }
+
+  .sidebar {
+    width: 100%;
+    max-height: none;
+  }
+
+  .mapCard {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .mapHud {
+    right: 14px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.panel {
+  border-color: rgba(216, 183, 109, 0.2);
+  background:
+    linear-gradient(180deg, rgba(216, 183, 109, 0.055), rgba(216, 183, 109, 0.015)),
+    rgba(5, 7, 6, 0.84);
+  color: #ead8a7;
+}
+
+.panel strong,
+.mapPills span,
+.controls button,
+.profileFallback,
+.friendForm button,
+.steamButton {
+  color: #d8b76d;
+}
+
+.mapCard {
+  border-color: rgba(216, 183, 109, 0.24);
+}
+
+.mapHud span {
+  color: rgba(234, 216, 167, 0.68);
+}
+
+.mapHud strong {
+  color: #fff3d4;
+}
+
+.mapPills span,
+.controls button,
+.friendForm input,
+.friendForm button,
+.steamButton,
+.friendRow {
+  border-color: rgba(216, 183, 109, 0.26);
+}
+
+.controls button {
+  background: rgba(5, 7, 6, 0.72);
+}
+
+.controls button:hover,
+.friendForm button:hover,
+.steamButton:hover {
+  border-color: #ead8a7;
+  color: #fff3d4;
+  background: rgba(216, 183, 109, 0.13);
+}
+
+.dataList,
+.friendList {
+  border-top-color: rgba(216, 183, 109, 0.16);
+}
+
+.friendForm button,
+.steamButton {
+  background: rgba(216, 183, 109, 0.08);
+}
+
+.shell {
+  min-height: calc(100vh - 86px);
+  display: flex;
+  justify-content: flex-start;
+  padding: 0;
+}
+
+.fullscreenShell {
+  position: fixed;
+  inset: 70px 0 0;
+  z-index: 80;
+  min-height: 0;
+  background: #020505;
+}
+
+.mapCard {
+  width: min(calc(100vw - 610px), calc(100vh - 76px));
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 1;
+  overflow: visible;
+  border-radius: 0;
+  border-color: rgba(216, 183, 109, 0.18);
+}
+
+.fullscreenShell .mapCard {
+  width: min(100vw, calc(100vh - 70px));
+  max-width: 100vw;
+  height: auto;
+  min-height: 0;
+  border: 0;
+}
+
+.mapHud {
+  right: 72px;
+}
+
+.mapPills span {
+  border-radius: 6px;
+}
+
+.migrationLayer,
+.patrolLayer,
+.sanctuaryLayer,
+.draftLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mapObjectsLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.mapObject {
+  position: absolute;
+  display: block;
+  min-width: 18px;
+  min-height: 14px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  transform-origin: center;
+}
+
+.mapObject span {
+  position: absolute;
+  width: clamp(5px, 0.78vw, 13px);
+  height: clamp(8px, 1vw, 16px);
+  opacity: 0.9;
+}
+
+.migrationObject span {
+  background: rgba(30, 205, 118, 0.82);
+  clip-path: polygon(50% 0, 78% 26%, 64% 100%, 50% 78%, 36% 100%, 22% 26%);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.82));
+}
+
+.migrationObject::before {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  height: 2px;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(32, 245, 142, 0.72), transparent);
+  opacity: 0.48;
+  transform: rotate(-4deg);
+}
+
+.patrolObject {
+  z-index: 6;
+}
+
+.patrolObject span {
+  width: clamp(4px, 0.55vw, 9px);
+  height: clamp(18px, 2.2vw, 34px);
+  background: linear-gradient(180deg, rgba(255, 92, 71, 0.96), rgba(95, 5, 0, 0.82));
+  clip-path: polygon(40% 0, 100% 10%, 65% 100%, 0 92%);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.86));
+}
+
+.patrolObject::before,
+.patrolObject::after {
+  position: absolute;
+  top: 50%;
+  width: clamp(9px, 1.2vw, 18px);
+  height: clamp(9px, 1.2vw, 18px);
+  content: "";
+  background: rgba(255, 210, 122, 0.78);
+  clip-path: polygon(50% 0, 62% 35%, 100% 50%, 62% 65%, 50% 100%, 38% 65%, 0 50%, 38% 35%);
+  opacity: 0.72;
+  transform: translateY(-50%);
+}
+
+.patrolObject::before {
+  left: 4%;
+}
+
+.patrolObject::after {
+  right: 4%;
+}
+
+.migrationLayer ellipse,
+.migrationLayer rect,
+.migrationLayer polygon {
+  fill: rgba(18, 205, 112, 0.35);
+  stroke: rgba(32, 245, 142, 0.42);
+  stroke-width: 0.38;
+  cursor: move;
+  pointer-events: auto;
+}
+
+.patrolLayer {
+  z-index: 6;
+}
+
+.patrolLayer circle,
+.patrolLayer rect,
+.patrolLayer polygon {
+  fill: rgba(220, 45, 34, 0.3);
+  stroke: rgba(255, 76, 63, 0.72);
+  stroke-width: 0.34;
+  cursor: move;
+  pointer-events: auto;
+}
+
+.patrolLayer circle {
+  stroke-dasharray: 0.75 0.55;
+}
+
+.gatewayZoneLayer {
+  opacity: 0.96;
+}
+
+.gatewayZoneLayer :global(.zone-shape) {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 2.5;
+  stroke-dasharray: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.gatewayZoneLayer :global(.zone-item) {
+  pointer-events: none;
+}
+
+.migrationLayer.gatewayZoneLayer :global(.zone-shape) {
+  fill: rgba(16, 185, 129, 0.22);
+  stroke: rgba(52, 211, 153, 0.86);
+}
+
+.patrolLayer.gatewayZoneLayer :global(.zone-shape) {
+  fill: rgba(239, 68, 68, 0.22);
+  stroke: rgba(248, 113, 113, 0.82);
+}
+
+.sanctuaryLayer {
+  z-index: 7;
+}
+
+.sanctuaryLayer.gatewayZoneLayer :global(.zone-shape) {
+  fill: rgba(244, 114, 182, 0.32);
+  stroke: rgba(251, 207, 232, 0.98);
+  stroke-dasharray: 4 4;
+  filter: drop-shadow(0 0 6px rgba(244, 114, 182, 0.65));
+}
+
+.draftZone polyline {
+  fill: none;
+  stroke: #fff1c6;
+  stroke-width: 0.48;
+  stroke-dasharray: 1.25 0.8;
+}
+
+.draftZone circle {
+  fill: #fff1c6;
+  stroke: rgba(0, 0, 0, 0.72);
+  stroke-width: 0.2;
+}
+
+.migrationLayer .selectedZone ellipse,
+.migrationLayer .selectedZone rect,
+.migrationLayer .selectedZone polygon,
+.patrolLayer .selectedZone circle,
+.patrolLayer .selectedZone rect,
+.patrolLayer .selectedZone polygon {
+  stroke: #fff1c6;
+  stroke-width: 0.72;
+  filter: drop-shadow(0 0 4px rgba(255, 241, 198, 0.9));
+}
+
+.sanctuaryMarker {
+  position: absolute;
+  z-index: 7;
+  width: clamp(24px, 2.8vw, 44px);
+  height: clamp(32px, 3.8vw, 58px);
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(var(--marker-scale, 1));
+  cursor: move;
+  transform-origin: center;
+}
+
+.sanctuaryMarker::before {
+  content: "";
+  width: 76%;
+  height: 100%;
+  background:
+    linear-gradient(180deg, rgba(255, 243, 181, 0.98), rgba(197, 92, 246, 0.88) 45%, rgba(56, 19, 84, 0.94)),
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  clip-path: polygon(50% 0, 84% 20%, 72% 100%, 28% 100%, 16% 20%);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.86)) drop-shadow(0 0 6px rgba(255, 216, 106, 0.72));
+}
+
+.sanctuaryMarker span {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: 34%;
+  height: 24%;
+  background: rgba(255, 241, 198, 0.95);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transform: translate(-50%, -50%);
+}
+
+.sanctuaryMarker::after {
+  position: absolute;
+  left: 50%;
+  bottom: -8%;
+  width: 92%;
+  height: 18%;
+  content: "";
+  background: rgba(255, 210, 122, 0.72);
+  clip-path: polygon(12% 30%, 88% 30%, 100% 100%, 0 100%);
+  transform: translateX(-50%);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.82));
+}
+
+.selectedMarker {
+  filter: drop-shadow(0 0 7px rgba(255, 241, 198, 0.95));
+}
+
+.selectedObject {
+  filter: drop-shadow(0 0 7px rgba(255, 241, 198, 0.95));
+}
+
+.bottomDock {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 14;
+  width: min(420px, calc(100% - 32px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  pointer-events: none;
+}
+
+@media (min-width: 1180px) {
+  .shell {
+    justify-content: flex-start;
+  }
+
+  .bottomDock {
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: calc(100% + 14px);
+    width: min(340px, calc(100vw - 960px));
+    min-width: 300px;
+  }
+
+  .liveCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .statGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .liveDinoStage {
+    grid-row: auto;
+    min-height: 150px;
+  }
+}
+
+.liveCard,
+.layerDock,
+.editorDock {
+  border: 1px solid rgba(216, 183, 109, 0.24);
+  border-radius: 8px;
+  background: rgba(3, 6, 6, 0.72);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.46);
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+
+.liveCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  align-items: stretch;
+  gap: 10px 12px;
+  padding: 12px;
+  background:
+    radial-gradient(circle at 86% 24%, rgba(216, 183, 109, 0.14), transparent 44%),
+    rgba(3, 6, 6, 0.78);
+}
+
+.liveTitle {
+  display: grid;
+  gap: 2px;
+}
+
+.liveTitle strong {
+  color: #fff3d4;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.liveTitle span {
+  color: rgba(232, 255, 249, 0.7);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.liveDinoStage {
+  grid-row: span 2;
+  min-height: 86px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(216, 183, 109, 0.18);
+  border-radius: 8px;
+  background:
+    radial-gradient(ellipse at 50% 78%, rgba(216, 183, 109, 0.22), transparent 52%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.44));
+  overflow: hidden;
+}
+
+.liveDinoStage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 8px rgba(216, 183, 109, 0.2));
+}
+
+.statGrid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.statGrid span {
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid rgba(216, 183, 109, 0.14);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.24);
+  color: rgba(232, 255, 249, 0.72);
+  padding: 5px 7px;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.statGrid b {
+  color: #d8b76d;
+}
+
+.layerDock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px;
+}
+
+.layerDock button,
+.editorActions button,
+.shapeControls button,
+.menuReturn {
+  min-height: 34px;
+  border: 1px solid rgba(216, 183, 109, 0.26);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.46);
+  color: rgba(232, 255, 249, 0.74);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 950;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.layerDock .layerActive,
+.editorActions .layerActive,
+.shapeControls .layerActive {
+  border-color: rgba(0, 240, 200, 0.72);
+  background: rgba(0, 240, 200, 0.12);
+  color: #00f0c8;
+}
+
+.editorDock {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  pointer-events: auto;
+}
+
+.editorTitle {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: rgba(232, 255, 249, 0.74);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.editorTitle strong {
+  color: #fff3d4;
+}
+
+.editorTitle span {
+  color: #d8b76d;
+  text-align: right;
+}
+
+.editorActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.editorActions button {
+  min-height: 30px;
+  padding: 0 9px;
+  font-size: 10px;
+}
+
+.shapeControls {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  border-top: 1px solid rgba(216, 183, 109, 0.16);
+  padding-top: 8px;
+}
+
+.shapeControls button {
+  min-height: 28px;
+  padding: 0 8px;
+  font-size: 9px;
+}
+
+.sizeControls {
+  flex-basis: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px;
+  border-top: 1px solid rgba(216, 183, 109, 0.16);
+  padding-top: 8px;
+}
+
+.sizeControls label {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(70px, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  color: rgba(232, 255, 249, 0.74);
+  font-size: 9px;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.sizeControls input {
+  width: 100%;
+  accent-color: #00f0c8;
+}
+
+.sizeControls b {
+  color: #d8b76d;
+  font-size: 9px;
+}
+
+.sizeControls button {
+  min-height: 28px;
+  padding: 0 8px;
+  font-size: 9px;
+}
+
+.freeformActions {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.editorActions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.menuReturn {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  z-index: 16;
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 760px) {
+  .shell {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .mapCard {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+
+  .mapHud {
+    right: 60px;
+  }
+
+  .bottomDock {
+    left: 10px;
+    bottom: 10px;
+    width: calc(100% - 20px);
+  }
+
+  .statGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .liveDinoStage {
+    min-height: 68px;
+  }
+
+  .liveDinoStage img {
+    width: 76px;
+    height: 54px;
+  }
+}
+
+/* Performance mode: keep the map readable, avoid expensive repaints while panning/zooming. */
+.mapCard {
+  box-shadow: none;
+  contain: layout;
+}
+
+.mapCard::after {
+  display: none;
+}
+
+.mapStage,
+.mapLayer {
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.mapStage {
+  overflow: hidden;
+}
+
+.mapStage,
+.mapLayer,
+.dragging,
+.dragging .mapLayer {
+  transition: none;
+}
+
+.mapImage {
+  object-fit: contain;
+  transform: translateZ(0);
+}
+
+.mapPills span,
+.liveCard,
+.layerDock,
+.editorDock {
+  backdrop-filter: none;
+}
+
+.sanctuaryMarker,
+.sanctuaryMarker::before,
+.controls button,
+.liveCard,
+.layerDock,
+.editorDock {
+  box-shadow: none;
+}
+
+.dinoMarker::before {
+  filter: none;
+  opacity: 0.72;
+}
+
+.dinoMarker img {
+  animation: none;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.8));
+}
+
+.friend img {
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.8));
+}
+
+/* Live map full-screen composition */
+.shell {
+  min-height: calc(100vh - 92px);
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(620px, 1fr) minmax(250px, 290px);
+  align-items: stretch;
+  gap: 12px;
+}
+
+.mapCard {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  contain: none;
+}
+
+.mapImage {
+  object-fit: contain;
+}
+
+.mapHud {
+  display: none;
+}
+
+.controls button:nth-child(3) {
+  display: none;
+}
+
+.fullscreenShell {
+  position: fixed;
+  inset: 68px 0 0 0;
+  z-index: 90;
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 0;
+  background: #020505;
+}
+
+.fullscreenShell .mapCard {
+  width: 100vw;
+  height: calc(100vh - 68px);
+  min-height: 0;
+  aspect-ratio: auto;
+  border: 0;
+}
+
+.fullscreenShell .bottomDock,
+.fullscreenShell .menuReturn {
+  display: none;
+}
+
+.bottomDock {
+  align-self: start;
+  position: static;
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+}
+
+.liveCard {
+  align-self: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px;
+}
+
+.liveTitle em {
+  color: #d8b76d;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.liveTitle strong {
+  font-size: 12px;
+  line-height: 1.05;
+}
+
+.liveTitle span {
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.liveDinoStage {
+  grid-row: auto;
+  min-height: 84px;
+  max-height: 104px;
+}
+
+.liveDinoStage img {
+  width: 100%;
+  height: 92px;
+  object-fit: contain;
+}
+
+.statGrid {
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+.statGrid span {
+  min-height: 25px;
+  padding: 5px 7px;
+  font-size: 8.5px;
+}
+
+.statGrid span:first-child {
+  grid-column: auto;
+}
+
+.statBarRow {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 5px !important;
+}
+
+.statBarRow em {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: rgba(232, 255, 249, 0.76);
+  font-style: normal;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+}
+
+.statBarRow em b {
+  color: #d8b76d;
+  font-weight: 950;
+  white-space: nowrap;
+}
+
+.statBarRow i {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  height: 7px;
+  border: 1px solid rgba(216, 183, 109, 0.22);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.42);
+}
+
+.statBarRow i strong {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: block;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #00f0c8, #d8b76d);
+  box-shadow: 0 0 10px rgba(0, 240, 200, 0.2);
+}
+
+.primePanel {
+  display: grid;
+  gap: 4px;
+  border: 1px solid rgba(216, 183, 109, 0.2);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(216, 183, 109, 0.16), transparent 52%),
+    rgba(0, 0, 0, 0.28);
+  padding: 8px;
+}
+
+.primePanel span {
+  color: #00f0c8;
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+}
+
+.primePanel strong {
+  color: #fff3d4;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.primePanel p {
+  margin: 0;
+  color: rgba(232, 255, 249, 0.72);
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.friendMapLink {
+  grid-column: 1 / -1;
+  justify-content: center;
+  min-height: 34px;
+  margin-top: 2px;
+}
+
+@media (max-width: 760px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .mapCard {
+    height: min(70vh, calc(100vh - 86px));
+  }
+
+  .mapLegend {
+    top: auto;
+    right: 12px;
+    bottom: 118px;
+    left: 12px;
+    max-width: none;
+  }
+
+  .bottomDock {
+    width: 100%;
+    max-height: none;
+  }
+}
+
+.shell {
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 290px);
+  align-items: start;
+  gap: 12px;
+  overflow: visible;
+}
+
+.mapCard {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  contain: none;
+  background: #05314f;
+}
+
+.mapImage {
+  object-fit: cover;
+}
+
+.mapHud {
+  display: none !important;
+}
+
+.mapTitle {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  z-index: 14;
+  color: #fff3d4;
+  font-size: clamp(1.35rem, 2vw, 2.2rem);
+  font-weight: 950;
+  letter-spacing: 0;
+  line-height: 1;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+.controls button[aria-label="Centrar mapa"] {
+  display: none !important;
+}
+
+.fullscreenShell {
+  position: fixed !important;
+  inset: 68px 0 0 0 !important;
+  z-index: 1000;
+  display: block !important;
+  width: 100vw;
+  height: calc(100vh - 68px);
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #05314f;
+}
+
+.fullscreenShell .mapCard {
+  width: 100vw !important;
+  max-width: none;
+  height: calc(100vh - 68px) !important;
+  min-height: 0;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+}
+
+.fullscreenShell .mapStage,
+.fullscreenShell .mapLayer {
+  inset: 0;
+}
+
+.fullscreenShell .mapImage {
+  object-fit: cover;
+}
+
+.fullscreenShell .bottomDock,
+.fullscreenShell .menuReturn {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .shell {
+    grid-template-columns: 1fr;
+    overflow: hidden;
+  }
+
+  .mapCard {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
